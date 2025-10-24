@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autenticação - API Laravel</title>
+    <link rel="stylesheet" href="css/style.css?v=2.1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Autenticação - API Laravel</h1>
+                </div>
+                <!-- Documentação -->
+                <a href="doc.html" class="doc-link">
+                    <i class="fas fa-book"></i>
+                    <span>Documentação</span>
+                </a>
+                <div class="status-badge" id="authStatus">
+                    <i class="fas fa-circle"></i>
+                    <span id="authStatusText">Não autenticado</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Steps Layout -->
+                <div class="steps-layout">
+                    <!-- Step 1: Registration -->
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Criar Nova Conta</div>
+                        <div class="step-description">Registre um novo usuário no sistema</div>
+                        <form class="step-form" id="registerForm">
+                            <div class="form-group">
+                                <label for="registerName">
+                                    <i class="fas fa-user"></i> Nome Completo
+                                </label>
+                                <input type="text" id="registerName" required placeholder="Digite seu nome completo" autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="registerEmail">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input type="email" id="registerEmail" required placeholder="seu@email.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="registerPassword">
+                                    <i class="fas fa-lock"></i> Senha
+                                </label>
+                                <div class="password-input">
+                                    <input type="password" id="registerPassword" required placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')" title="Mostrar/Ocultar senha">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="step-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-user-plus"></i> Criar Conta
+                                </button>
+                            </div>
+                        </form>
+                        <div id="registerResponse" class="response" style="display: none;"></div>
+                    </div>
+
+                    <!-- Step 2: Login -->
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Fazer Login</div>
+                        <div class="step-description">Autentique-se com suas credenciais</div>
+                        <form class="step-form" id="loginForm">
+                            <div class="form-group">
+                                <label for="loginEmail">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input type="email" id="loginEmail" required placeholder="admin@example.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">
+                                    <i class="fas fa-lock"></i> Senha
+                                </label>
+                                <div class="password-input">
+                                    <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')" title="Mostrar/Ocultar senha">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="step-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-sign-in-alt"></i> Entrar
+                                </button>
+                                <button type="button" class="btn btn-warning" onclick="fillDemoData()">
+                                    <i class="fas fa-magic"></i> Demo
+                                </button>
+                            </div>
+                        </form>
+                        <div id="loginResponse" class="response" style="display: none;"></div>
+
+                        <!-- Demo Data Info -->
+                        <div class="demo-data">
+                            <div class="demo-item">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <strong>Dados de Teste:</strong><br>
+                                    Email: admin@admin.com<br>
+                                    Senha: admin123
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: API Test -->
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Testar API</div>
+                        <div class="step-description">Teste os endpoints protegidos</div>
+                        <div class="step-actions">
+                            <button onclick="testAuth()" class="btn btn-info" id="testAuthBtn" disabled>
+                                <i class="fas fa-user-check"></i> Verificar Autenticação
+                            </button>
+                            <button onclick="logout()" class="btn btn-danger" id="logoutBtn" style="display: none;">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                        <div id="testAuthResponse" class="response" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p><i class="fas fa-code"></i> Desenvolvido com Laravel & Sanctum</p>
+                <p><i class="fas fa-clock"></i> <span id="currentTime"></span></p>
+                <p><i class="fas fa-heart"></i> Interface moderna e intuitiva</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/app.js?v=2.1.0"></script>
+</body>
+</html>

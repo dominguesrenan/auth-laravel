@@ -1,0 +1,71 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build files
+/backend/public/build/
+/backend/public/hot/
+
+# Storage
+/backend/storage/app/public/sites/*
+!/backend/storage/app/public/sites/.gitignore
+/backend/storage/framework/*
+!/backend/storage/framework/.gitignore
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+
+# Cache
+/backend/.composer
+/backend/bootstrap/cache/*
+!/backend/bootstrap/cache/.gitignore
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Testing
+/backend/phpunit.xml
+/backend/tests/coverage/
+.phpunit.result.cache
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker volumes
+mysql_data/
+mongodb_data/
+sites_data/
+nginx_sites_conf/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Laravel specific
+/backend/public/storage
+/backend/storage/*.key
+/backend/.phpunit.cache
+/backend/.phpunit.result.cache
+/backend/homestead.json
+/backend/homestead.yaml
+/backend/auth.json 
+/backend/.config/*

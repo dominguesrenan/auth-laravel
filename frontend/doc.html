@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Documentação - Documentação da API</title>
+      <link rel="stylesheet" href="css/style.css?v=2.1.0">
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   </head>
+   <body>
+      <!-- Header -->
+      <header class="app-header">
+         <div class="header-content">
+            <div class="logo">
+               <i class="fas fa-shield-alt"></i>
+               <h1>Autenticação</h1>
+            </div>
+            <!-- Home -->
+            <a href="index.html" class="doc-link">
+                <i class="fas fa-home"></i>
+                <span>Voltar</span>
+            </a>
+         </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+         <div class="container">
+            <div class="welcome-section">
+               <h2><i class="fas fa-book-open"></i> Documentação da API</h2>
+               <p>Guia completo dos endpoints de autenticação do Laravel com Sanctum</p>
+
+               <!-- API Overview -->
+               <div class="api-overview">
+                  <div class="overview-card">
+                     <div class="overview-header">
+                        <i class="fas fa-link"></i>
+                        <h3>Base URL</h3>
+                     </div>
+                     <div class="base-url-display">
+                        <code>http://localhost:8000/api</code>
+                     </div>
+                  </div>
+
+                  <div class="overview-card">
+                     <div class="overview-header">
+                        <i class="fas fa-key"></i>
+                        <h3>Autenticação</h3>
+                     </div>
+                     <div class="auth-info-display">
+                        <div class="auth-item">
+                           <span class="auth-label">Header:</span>
+                           <code>Authorization: Bearer {token}</code>
+                        </div>
+                        <div class="auth-item">
+                           <span class="auth-label">Content-Type:</span>
+                           <code>application/json</code>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Endpoints -->
+               <div class="endpoints-section">
+                  <h3><i class="fas fa-list"></i> Endpoints Disponíveis</h3>
+
+                  <div class="endpoint-card">
+                     <div class="endpoint-header post">
+                        <span class="method">POST</span>
+                        <code>/api/register</code>
+                     </div>
+                     <div class="endpoint-body">
+                        <p class="endpoint-description">Registrar novo usuário no sistema</p>
+                        <div class="endpoint-example">
+                           <h4>Request Body:</h4>
+                           <pre><code>{
+  "name": "João Silva",
+  "email": "joao@example.com",
+  "password": "password123"
+}</code></pre>
+                           <h4>Response:</h4>
+                           <pre><code>{
+  "user": {
+    "id": 1,
+    "name": "João Silva",
+    "email": "joao@example.com"
+  },
+  "token": "eyJ0eXAiOiJKV1Q..."
+}</code></pre>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="endpoint-card">
+                     <div class="endpoint-header post">
+                        <span class="method">POST</span>
+                        <code>/api/login</code>
+                     </div>
+                     <div class="endpoint-body">
+                        <p class="endpoint-description">Fazer login e obter token de autenticação</p>
+                        <div class="endpoint-example">
+                           <h4>Request Body:</h4>
+                           <pre><code>{
+  "email": "admin@admin.com",
+  "password": "admin123"
+}</code></pre>
+                           <h4>Response:</h4>
+                           <pre><code>{
+  "user": {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@admin.com"
+  },
+  "token": "eyJ0eXAiOiJKV1Q..."
+}</code></pre>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="endpoint-card">
+                     <div class="endpoint-header get">
+                        <span class="method">GET</span>
+                        <code>/api/user-auth</code>
+                     </div>
+                     <div class="endpoint-body">
+                        <p class="endpoint-description">Obter dados do usuário autenticado (endpoint customizado)</p>
+                        <div class="endpoint-example">
+                           <h4>Headers:</h4>
+                           <pre><code>Authorization: Bearer eyJ0eXAiOiJKV1Q...</code></pre>
+                           <h4>Response:</h4>
+                           <pre><code>{
+  "id": 1,
+  "name": "Admin",
+  "email": "admin@admin.com",
+  "created_at": "2024-01-01T00:00:00.000000Z",
+  "updated_at": "2024-01-01T00:00:00.000000Z"
+}</code></pre>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="endpoint-card">
+                     <div class="endpoint-header post">
+                        <span class="method">POST</span>
+                        <code>/api/logout</code>
+                     </div>
+                     <div class="endpoint-body">
+                        <p class="endpoint-description">Invalidar token e fazer logout</p>
+                        <div class="endpoint-example">
+                           <h4>Headers:</h4>
+                           <pre><code>Authorization: Bearer eyJ0eXAiOiJKV1Q...</code></pre>
+                           <h4>Response:</h4>
+                           <pre><code>{
+  "message": "Successfully logged out"
+}</code></pre>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="endpoint-card">
+                     <div class="endpoint-header get">
+                        <span class="method">GET</span>
+                        <code>/api/user</code>
+                     </div>
+                     <div class="endpoint-body">
+                        <p class="endpoint-description">Endpoint padrão do Sanctum para dados do usuário</p>
+                        <div class="endpoint-example">
+                           <h4>Headers:</h4>
+                           <pre><code>Authorization: Bearer eyJ0eXAiOiJKV1Q...</code></pre>
+                           <h4>Response:</h4>
+                           <pre><code>{
+  "id": 1,
+  "name": "Admin",
+  "email": "admin@admin.com",
+  "email_verified_at": null,
+  "created_at": "2024-01-01T00:00:00.000000Z",
+  "updated_at": "2024-01-01T00:00:00.000000Z"
+}</code></pre>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Demo Data -->
+               <div class="demo-section">
+                  <h3><i class="fas fa-flask"></i> Dados de Teste</h3>
+                  <div class="demo-card">
+                     <div class="demo-item">
+                        <strong>Email:</strong> admin@admin.com
+                     </div>
+                     <div class="demo-item">
+                        <strong>Senha:</strong> admin123
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Tips -->
+               <div class="tips-section">
+                  <h3><i class="fas fa-lightbulb"></i> Dicas de Uso</h3>
+                  <div class="tips-grid">
+                     <div class="tip-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                           <h4>Tokens Expiram</h4>
+                           <p>Os tokens JWT têm tempo de vida limitado. Faça logout e login novamente quando necessário.</p>
+                        </div>
+                     </div>
+                     <div class="tip-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                           <h4>Segurança</h4>
+                           <p>Sempre use HTTPS em produção. Os tokens contêm informações sensíveis do usuário.</p>
+                        </div>
+                     </div>
+                     <div class="tip-card">
+                        <i class="fas fa-code"></i>
+                        <div>
+                           <h4>Content-Type</h4>
+                           <p>Todas as requisições devem incluir o header Content-Type: application/json.</p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+         <div class="footer-content">
+            <p><i class="fas fa-code"></i> Desenvolvido com Laravel & Sanctum</p>
+            <p><i class="fas fa-clock"></i> <span id="currentTime"></span></p>
+            <p><i class="fas fa-heart"></i> Interface moderna e intuitiva</p>
+         </div>
+      </footer>
+
+      <script src="js/app.js?v=2.1.0"></script>
+   </body>
+</html>
